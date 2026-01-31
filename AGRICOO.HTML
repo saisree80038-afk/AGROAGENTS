@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AGRO INFINITY</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') no-repeat center/cover;
+  margin:0;
+}
+header{
+  background:#ffffffdd;
+  padding:15px;
+  text-align:center;
+}
+nav a{
+  margin:10px;
+  text-decoration:none;
+  font-weight:bold;
+  color:green;
+}
+.container{
+  background:#ffffffdd;
+  width:80%;
+  margin:20px auto;
+  padding:20px;
+  border-radius:10px;
+}
+.product{
+  border:1px solid #ccc;
+  padding:10px;
+  margin:10px;
+  border-radius:6px;
+}
+button{
+  background:green;
+  color:white;
+  padding:6px 12px;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+}
+input{
+  padding:6px;
+  width:90%;
+  margin:5px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="logo">🌾 AGRO INFINITY</h1>
+  <button onclick="setLang('en')">English</button>
+  <button onclick="setLang('te')">తెలుగు</button>
+  <button onclick="setLang('hi')">हिंदी</button>
+  <br><br>
+  <nav>
+    <a href="#products" id="navProducts">Products</a>
+    <a href="#register" id="navRegister">Register</a>
+    <a href="#login" id="navLogin">Login</a>
+    <a href="#cart" id="navCart">Cart</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2 id="title">Buy Fresh from Farmers</h2>
+  <p id="subtitle">Best crops at best price</p>
+
+  <!-- PRODUCTS -->
+  <h3 id="products">🛍 Products</h3>
+  <div class="product">
+    <b id="p1">Tomatoes</b> – ₹40/kg
+    <button id="add1" onclick="addToCart()">Add</button>
+  </div>
+  <div class="product">
+    <b id="p2">Rice</b> – ₹60/kg
+    <button id="add2" onclick="addToCart()">Add</button>
+  </div>
+  <div class="product">
+    <b id="p3">Potatoes</b> – ₹30/kg
+    <button id="add3" onclick="addToCart()">Add</button>
+  </div>
+
+  <!-- REGISTER -->
+  <h3 id="register">📝 Register</h3>
+  <input id="rname" placeholder="Name">
+  <input id="remail" placeholder="Email">
+  <input id="rpass" placeholder="Password">
+  <button id="regBtn" onclick="showMsg('register')">Register</button>
+
+  <!-- LOGIN -->
+  <h3 id="login">🔐 Login</h3>
+  <input id="lemail" placeholder="Email">
+  <input id="lpass" placeholder="Password">
+  <button id="loginBtn" onclick="showMsg('login')">Login</button>
+
+  <!-- CART -->
+  <h3 id="cart">🛒 Cart</h3>
+  <p id="cartMsg">Your cart is empty</p>
+</div>
+
+<script>
+let langData = {
+  en:{
+    title:"Buy Fresh from Farmers",
+    subtitle:"Best crops at best price",
+    products:"Products", register:"Register", login:"Login", cart:"Cart",
+    p1:"Tomatoes", p2:"Rice", p3:"Potatoes",
+    add:"Add", regBtn:"Register", loginBtn:"Login",
+    cartMsg:"Your cart is empty",
+    regMsg:"Registration successful 🌾",
+    loginMsg:"Login successful ✅",
+    addMsg:"Item added to cart 🛒"
+  },
+  te:{
+    title:"రైతుల నుండి తాజా సరుకులు కొనండి",
+    subtitle:"ఉత్తమ ధరలకు ఉత్తమ పంటలు",
+    products:"ఉత్పత్తులు", register:"నమోదు", login:"లాగిన్", cart:"కార్ట్",
+    p1:"టమాటాలు", p2:"బియ్యం", p3:"బంగాళదుంపలు",
+    add:"జోడించండి", regBtn:"నమోదు", loginBtn:"లాగిన్",
+    cartMsg:"మీ కార్ట్ ఖాళీగా ఉంది",
+    regMsg:"నమోదు విజయవంతం 🌾",
+    loginMsg:"లాగిన్ విజయవంతం ✅",
+    addMsg:"కార్ట్‌లో జోడించబడింది 🛒"
+  },
+  hi:{
+    title:"किसानों से ताज़ा खरीदें",
+    subtitle:"सबसे अच्छी फसलें, सबसे अच्छी कीमत",
+    products:"उत्पाद", register:"पंजीकरण", login:"लॉगिन", cart:"कार्ट",
+    p1:"टमाटर", p2:"चावल", p3:"आलू",
+    add:"जोड़ें", regBtn:"पंजीकरण", loginBtn:"लॉगिन",
+    cartMsg:"आपका कार्ट खाली है",
+    regMsg:"पंजीकरण सफल 🌾",
+    loginMsg:"लॉगिन सफल ✅",
+    addMsg:"कार्ट में जोड़ा गया 🛒"
+  }
+};
+
+let currentLang="en";
+
+function setLang(l){
+  currentLang=l;
+  let d = langData[l];
+  title.innerText=d.title;
+  subtitle.innerText=d.subtitle;
+  navProducts.innerText=d.products;
+  navRegister.innerText=d.register;
+  navLogin.innerText=d.login;
+  navCart.innerText=d.cart;
+  p1.innerText=d.p1; p2.innerText=d.p2; p3.innerText=d.p3;
+  add1.innerText=d.add; add2.innerText=d.add; add3.innerText=d.add;
+  regBtn.innerText=d.regBtn;
+  loginBtn.innerText=d.loginBtn;
+  cartMsg.innerText=d.cartMsg;
+}
+
+function showMsg(type){
+  if(type==="register") alert(langData[currentLang].regMsg);
+  if(type==="login") alert(langData[currentLang].loginMsg);
+}
+
+function addToCart(){
+  alert(langData[currentLang].addMsg);
+}
+</script>
+
+</body>
+</html>
